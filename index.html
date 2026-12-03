@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRediT — Contributor Roles Taxonomy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* UMass Chan Medical School palette */
+    --paper:        #fafaf7;   /* near-white, subtle warm tint */
+    --paper-soft:   #f1efe8;   /* light warm grey */
+    --paper-shadow: #ddd9cc;
+    --ink:          #27251F;   /* UMass black */
+    --ink-soft:     #4a4742;
+    --ink-faint:    #8a857a;
+    --maroon:       #881c1c;   /* UMass Maroon — primary */
+    --maroon-soft:  #a83838;
+    --maroon-dark:  #6b1515;
+    --gold:         #c8a449;
+    --gold-soft:    #d9bd6f;
+    --sage:         #5e7d57;
+    --rule:         #d9d4c8;
+
+    --serif: "Fraunces", Georgia, serif;
+    --sans:  "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono:  "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(136,28,28,0.04) 0%, transparent 55%),
+      radial-gradient(circle at 85% 75%, rgba(200,164,73,0.035) 0%, transparent 55%);
+  }
+
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 48px 32px 96px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ───────── Masthead ───────── */
+  header.masthead {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 32px;
+  }
+
+  .brand .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--maroon);
+    margin-bottom: 8px;
+  }
+  .brand h1 {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 0;
+    font-weight: 600;
+    font-size: clamp(32px, 4.5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .brand .sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+    max-width: 56ch;
+  }
+
+  .masthead-meta {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    line-height: 1.8;
+  }
+  .masthead-meta .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  /* ───────── Section headers ───────── */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-top: 8px;
+  }
+  .sec-head .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--maroon);
+    letter-spacing: 0.08em;
+  }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+  }
+  .sec-head .hint {
+    flex: 1;
+    text-align: right;
+    font-size: 13px;
+    color: var(--ink-faint);
+    font-style: italic;
+    font-family: var(--serif);
+  }
+
+  /* ───────── Contributors ───────── */
+  .contributors {
+    margin-bottom: 56px;
+  }
+
+  .contrib-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .contrib-card {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    padding: 14px 16px;
+    border-radius: 2px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+  }
+  .contrib-card:hover {
+    border-color: var(--maroon);
+  }
+  .contrib-card .order {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 26px;
+    height: 26px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 11px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .contrib-card input {
+    background: transparent;
+    border: none;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink);
+    width: 100%;
+    outline: none;
+  }
+  .contrib-card input.affil {
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-family: var(--serif);
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .contrib-card .name-block { min-width: 0; }
+  .contrib-card .actions {
+    display: flex;
+    gap: 6px;
+  }
+  .icon-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--ink-faint);
+    cursor: pointer;
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 14px;
+    transition: all 0.15s;
+  }
+  .icon-btn:hover {
+    background: var(--paper);
+    color: var(--maroon);
+    border-color: var(--rule);
+  }
+
+  .add-contrib {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .add-contrib input {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 10px 14px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .add-contrib input:focus {
+    border-color: var(--maroon);
+  }
+  .add-contrib input.name { flex: 1; min-width: 200px; }
+  .add-contrib input.affil { flex: 1.5; min-width: 220px; }
+
+  /* Mode toggle */
+  .add-mode-toggle {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .add-mode-toggle button[data-mode] {
+    background: transparent;
+    border: 1px solid var(--rule);
+    padding: 6px 14px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+  .add-mode-toggle button[data-mode]:hover {
+    border-color: var(--maroon);
+    color: var(--maroon);
+  }
+  .add-mode-toggle button[data-mode].active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .add-mode-toggle .reset-link { margin-left: auto; }
+
+  /* Bulk paste */
+  .bulk-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bulk-mode textarea {
+    width: 100%;
+    min-height: 180px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+    border-radius: 2px;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s;
+  }
+  .bulk-mode textarea:focus { border-color: var(--maroon); }
+  .bulk-mode textarea::placeholder {
+    color: var(--ink-faint);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .bulk-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bulk-help {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  #bulkPreview {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+  #bulkPreview.has-authors {
+    color: var(--maroon);
+    border-color: var(--maroon);
+  }
+  .bulk-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .bulk-opt input[type="checkbox"] {
+    accent-color: var(--maroon);
+  }
+
+  .btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 10px 20px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn:hover { background: var(--maroon); }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn.gold { background: var(--gold); color: var(--ink); }
+  .btn.gold:hover { background: var(--gold-soft); }
+
+  /* ───────── Matrix ───────── */
+  .matrix-section { margin-bottom: 56px; }
+
+  .matrix-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    background: var(--paper-soft);
+    border-radius: 2px;
+  }
+
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 900px;
+  }
+  table.matrix thead th {
+    background: var(--paper-soft);
+    border-bottom: 2px solid var(--ink);
+    padding: 16px 8px;
+    text-align: center;
+    font-weight: 600;
+    font-family: var(--sans);
+    color: var(--ink);
+    font-size: 11px;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    vertical-align: bottom;
+    cursor: help;
+    position: relative;
+  }
+  table.matrix thead th:first-child {
+    text-align: left;
+    padding-left: 20px;
+    background: var(--paper-soft);
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: 220px;
+    border-right: 1px solid var(--rule);
+  }
+  table.matrix thead th .role-num {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--maroon);
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+  }
+  table.matrix tbody td {
+    padding: 0;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid rgba(217, 212, 200, 0.4);
+    background: var(--paper);
+    transition: background 0.15s;
+  }
+  table.matrix tbody td.author-cell {
+    text-align: left;
+    padding: 14px 20px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--paper-soft);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    border-right: 1px solid var(--rule);
+    min-width: 220px;
+  }
+  table.matrix tbody td.author-cell .affil {
+    display: block;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--ink-faint);
+    font-family: var(--serif);
+    font-style: italic;
+    margin-top: 2px;
+  }
+  table.matrix tbody tr:hover td:not(.author-cell) {
+    background: rgba(200, 164, 73, 0.06);
+  }
+
+  .role-cell {
+    cursor: pointer;
+    user-select: none;
+    height: 56px;
+    position: relative;
+  }
+  .role-cell:hover { background: rgba(136, 28, 28, 0.06) !important; }
+  .role-cell .marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0;
+    transition: all 0.2s;
+  }
+  .role-cell[data-level="0"] .marker {
+    background: transparent;
+    border: 1px dashed var(--paper-shadow);
+    color: transparent;
+  }
+  .role-cell[data-level="1"] .marker {
+    background: transparent;
+    border: 1.5px solid var(--sage);
+    color: var(--sage);
+  }
+  .role-cell[data-level="1"] .marker::before { content: "S"; }
+  .role-cell[data-level="2"] .marker {
+    background: var(--gold);
+    color: var(--ink);
+    border: 1.5px solid var(--gold);
+  }
+  .role-cell[data-level="2"] .marker::before { content: "E"; }
+  .role-cell[data-level="3"] .marker {
+    background: var(--maroon);
+    color: var(--paper);
+    border: 1.5px solid var(--maroon);
+    box-shadow: 0 0 0 2px rgba(136,28,28,0.15);
+  }
+  .role-cell[data-level="3"] .marker::before { content: "L"; }
+
+  .legend {
+    display: flex;
+    gap: 22px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .legend strong {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+  .legend .lg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .legend .lg-marker {
+    width: 18px; height: 18px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 9px; font-weight: 600;
+  }
+  .legend .lg-none   { border: 1px dashed var(--paper-shadow); }
+  .legend .lg-supp   { border: 1.5px solid var(--sage); color: var(--sage); }
+  .legend .lg-eq     { background: var(--gold); color: var(--ink); }
+  .legend .lg-lead   { background: var(--maroon); color: var(--paper); }
+  .legend .tip {
+    margin-left: auto;
+    font-style: italic;
+    font-family: var(--serif);
+    color: var(--ink-faint);
+  }
+
+  /* ───────── Statement ───────── */
+  .statement-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 32px;
+    margin-bottom: 56px;
+  }
+  @media (max-width: 880px) {
+    .statement-grid { grid-template-columns: 1fr; }
+  }
+
+  .statement-output {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    padding: 28px 32px;
+    border-radius: 2px;
+    position: relative;
+    min-height: 240px;
+  }
+  .statement-output::before {
+    content: "CREDIT AUTHORSHIP CONTRIBUTION STATEMENT";
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--maroon);
+    letter-spacing: 0.15em;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .statement-body {
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .statement-body .author {
+    font-weight: 600;
+    color: var(--maroon);
+  }
+  .statement-body .empty {
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+
+  .stmt-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .stmt-controls h3 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .stmt-controls p {
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
+  }
+  .format-toggle {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .format-toggle button {
+    flex: 1;
+    background: var(--paper);
+    border: none;
+    padding: 8px 12px;
+    font-family: var(--sans);
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    transition: all 0.15s;
+    border-right: 1px solid var(--rule);
+  }
+  .format-toggle button:last-child { border-right: none; }
+  .format-toggle button.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .format-toggle button:hover:not(.active) {
+    background: var(--paper-soft);
+  }
+
+  .select-input {
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 9px 12px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='%231a1f2e' d='M0 0l5 6 5-6z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+    transition: border-color 0.2s;
+  }
+  .select-input:focus { border-color: var(--maroon); }
+  .select-input:hover { border-color: var(--maroon-soft); }
+
+  .control-divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 16px 0 4px;
+  }
+
+  .export-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* ───────── Reference panel ───────── */
+  .ref-section { margin-bottom: 24px; }
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+  }
+  .ref-card {
+    border-left: 3px solid var(--rule);
+    padding: 12px 16px;
+    background: var(--paper-soft);
+    border-radius: 0 2px 2px 0;
+    transition: border-color 0.2s;
+  }
+  .ref-card:hover { border-left-color: var(--maroon); }
+  .ref-card .ref-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--maroon);
+    letter-spacing: 0.08em;
+  }
+  .ref-card h4 {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 2px 0 6px;
+  }
+  .ref-card p {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* ───────── Footer ───────── */
+  footer.foot {
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+    margin-top: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+    color: var(--ink-faint);
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  footer.foot a {
+    color: var(--maroon);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--maroon);
+  }
+  footer.foot a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  footer.foot .left { font-family: var(--serif); font-style: italic; }
+
+  /* Tooltips */
+  .tooltip {
+    position: relative;
+  }
+  .tooltip::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: normal;
+    width: 220px;
+    line-height: 1.4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 10;
+  }
+  .tooltip:hover::after { opacity: 1; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 20px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.25s;
+    pointer-events: none;
+    z-index: 1000;
+  }
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--ink-faint);
+    font-family: var(--serif);
+    font-style: italic;
+    background: var(--paper-soft);
+    border: 1px dashed var(--rule);
+    border-radius: 2px;
+  }
+
+  /* Reset link */
+  .reset-link {
+    background: none;
+    border: none;
+    color: var(--ink-faint);
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: var(--sans);
+  }
+  .reset-link:hover { color: var(--maroon); }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 28px 18px 64px; }
+    header.masthead { grid-template-columns: 1fr; }
+    .masthead-meta { text-align: left; }
+    .sec-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .sec-head .hint { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="brand">
+      <div class="eyebrow">▲ Contributor Roles Taxonomy</div>
+      <h1>Credit Statement Generator</h1>
+    </div>
+    <div class="masthead-meta">
+      <span class="badge">Soni Lab utility</span><br>
+      Built by Dr Binoy V Shah using Claude AI<br>
+      Program in Digital Medicine<br>
+      UMass Chan Medical School
+    </div>
+  </header>
+
+  <!-- Contributors -->
+  <section class="contributors">
+    <div class="sec-head">
+      <span class="num">§ 01</span>
+      <h2>Contributors</h2>
+      <span class="hint">Add each author in the order they should appear on the byline.</span>
+    </div>
+
+    <div id="contribList" class="contrib-list"></div>
+
+    <div class="add-mode-toggle">
+      <button data-mode="single" class="active" id="modeSingle">＋ Add one</button>
+      <button data-mode="bulk" id="modeBulk">⎘ Bulk paste</button>
+      <button class="reset-link" id="resetAll">reset all</button>
+    </div>
+
+    <div class="add-contrib" id="singleMode">
+      <input type="text" class="name"  id="newName"  placeholder="Author name (e.g., Jane Doe, PhD)" />
+      <input type="text" class="affil" id="newAffil" placeholder="Affiliation (optional)" />
+      <button class="btn" id="addBtn">＋ Add contributor</button>
+    </div>
+
+    <div class="bulk-mode" id="bulkMode" style="display:none;">
+      <textarea id="bulkInput" placeholder="Paste author names here — one per line, or separated by commas / semicolons.
+
+Examples:
+  Jane Doe
+  John Smith
+  Maria Garcia
+
+  — or —
+  Jane Doe, John Smith, Maria Garcia, Wei Chen
+
+  — or with affiliations (use | as separator) —
+  Jane Doe | University of Example
+  John Smith | Example Medical Center
+  Maria Garcia | National Institute of Research"></textarea>
+      <div class="bulk-actions">
+        <div class="bulk-help">
+          <span id="bulkPreview">Detected: 0 authors</span>
+          <label class="bulk-opt">
+            <input type="checkbox" id="bulkReplace" />
+            Replace existing list (otherwise append)
+          </label>
+        </div>
+        <button class="btn" id="bulkAddBtn">＋ Add all to byline</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Matrix -->
+  <section class="matrix-section">
+    <div class="sec-head">
+      <span class="num">§ 02</span>
+      <h2>Contribution Matrix</h2>
+      <span class="hint">Click any cell to cycle through contribution levels. Hover role headers for definitions.</span>
+    </div>
+
+    <div class="matrix-wrap">
+      <table class="matrix" id="matrix">
+        <thead><tr id="matrixHead"></tr></thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <strong>Legend</strong>
+      <span class="lg-item"><span class="lg-marker lg-none"></span> No contribution</span>
+      <span class="lg-item"><span class="lg-marker lg-supp">S</span> Supporting</span>
+      <span class="lg-item"><span class="lg-marker lg-eq">E</span> Equal</span>
+      <span class="lg-item"><span class="lg-marker lg-lead">L</span> Lead</span>
+      <span class="tip">Click to cycle · Right-click to clear</span>
+    </div>
+  </section>
+
+  <!-- Statement -->
+  <section>
+    <div class="sec-head">
+      <span class="num">§ 03</span>
+      <h2>Generated Statement</h2>
+      <span class="hint">Ready to paste into your manuscript or submission portal.</span>
+    </div>
+
+    <div class="statement-grid">
+      <div class="statement-output">
+        <div class="statement-body" id="statementBody">
+          <span class="empty">Add contributors and assign roles to generate a CRediT statement…</span>
+        </div>
+      </div>
+
+      <div class="stmt-controls">
+        <h3>Name display</h3>
+        <p>How author names appear in the statement. The matrix above always shows full names for clarity.</p>
+
+        <select id="nameFormat" class="select-input">
+          <option value="full">Full name &mdash; Jane Doe</option>
+          <option value="firstInitial">First initial + Last &mdash; J. Doe</option>
+          <option value="vancouver">Last + Initials &mdash; Doe J</option>
+          <option value="initialsOnly">Initials only &mdash; JD</option>
+          <option value="lastOnly">Last name only &mdash; Doe</option>
+        </select>
+
+        <label class="bulk-opt" style="margin-top:4px;">
+          <input type="checkbox" id="showQual" />
+          Include qualifications (MD, PhD, etc.)
+        </label>
+
+        <div class="control-divider"></div>
+
+        <h3>Output format</h3>
+        <p>Most Elsevier, Wiley, Cell Press, and PLOS journals accept any of these.</p>
+
+        <div class="format-toggle" id="formatToggle">
+          <button data-format="grouped"  class="active">By author</button>
+          <button data-format="byrole">By role</button>
+          <button data-format="compact">Compact</button>
+        </div>
+
+        <div class="export-row">
+          <button class="btn"      id="copyBtn">⧉ Copy to clipboard</button>
+          <button class="btn ghost" id="downloadTxt">↓ Download .txt</button>
+        </div>
+        <div class="export-row">
+          <button class="btn ghost" id="downloadMd">↓ Markdown table</button>
+          <button class="btn gold"  id="downloadCsv">↓ Matrix as CSV</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reference -->
+  <section class="ref-section">
+    <div class="sec-head">
+      <span class="num">§ 04</span>
+      <h2>The 14 Roles, Defined</h2>
+      <span class="hint">Adapted from CASRAI / NISO CRediT (ANSI/NISO Z39.104-2022).</span>
+    </div>
+    <div class="ref-grid" id="refGrid"></div>
+  </section>
+
+  <footer class="foot">
+    <div class="left">— A Soni Lab utility · Built on the principles of open, collaborative, co-designed science.</div>
+    <div>
+      Reference: <a href="https://credit.niso.org" target="_blank" rel="noopener">credit.niso.org</a>
+      · <a href="https://www.umassmed.edu/sonilab/" target="_blank" rel="noopener">umassmed.edu/sonilab</a>
+      · Saved locally in your browser
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ───────── CRediT roles ─────────
+  const ROLES = [
+    { key: "conceptualization",   short: "Conceptualization",   def: "Ideas; formulation or evolution of overarching research goals and aims." },
+    { key: "data_curation",        short: "Data Curation",       def: "Management activities to annotate, scrub, and maintain research data for initial use and later reuse." },
+    { key: "formal_analysis",      short: "Formal Analysis",     def: "Application of statistical, mathematical, computational, or other formal techniques to analyze or synthesize study data." },
+    { key: "funding_acquisition",  short: "Funding Acquisition", def: "Acquisition of the financial support for the project leading to this publication." },
+    { key: "investigation",        short: "Investigation",       def: "Conducting a research and investigation process, specifically performing the experiments or data/evidence collection." },
+    { key: "methodology",          short: "Methodology",         def: "Development or design of methodology; creation of models." },
+    { key: "project_admin",        short: "Project Administration", def: "Management and coordination responsibility for the research activity planning and execution." },
+    { key: "resources",            short: "Resources",           def: "Provision of study materials, reagents, patients, samples, instrumentation, computing resources, or other analysis tools." },
+    { key: "software",             short: "Software",            def: "Programming, software development; designing computer programs; implementation of code; testing of existing code components." },
+    { key: "supervision",          short: "Supervision",         def: "Oversight and leadership responsibility for the research activity planning and execution, including mentorship external to the core team." },
+    { key: "validation",           short: "Validation",          def: "Verification of the overall replication/reproducibility of results and other research outputs." },
+    { key: "visualization",        short: "Visualization",       def: "Preparation, creation and/or presentation of the published work, specifically visualization and data presentation." },
+    { key: "writing_original",     short: "Writing — Original Draft", def: "Preparation, creation and/or presentation of the published work, specifically writing the initial draft." },
+    { key: "writing_review",       short: "Writing — Review & Editing", def: "Preparation, creation and/or presentation of the published work by those from the original research group, specifically critical review, commentary, or revision — including pre- or post-publication stages." },
+  ];
+
+  const LEVELS = ["none", "Supporting", "Equal", "Lead"]; // index = level value
+
+  // ───────── State ─────────
+  const STORAGE_KEY = "credit_taxonomy_state_v1";
+  let state = loadState() || {
+    contributors: [],
+    assignments: {}, // { contributorId: { roleKey: level (0-3) } }
+    format: "grouped",
+    nameFormat: "full",
+    showQual: false
+  };
+  // backfill defaults for older saved states
+  if (state.nameFormat === undefined) state.nameFormat = "full";
+  if (state.showQual === undefined)   state.showQual   = false;
+
+  function id() { return "c_" + Math.random().toString(36).slice(2, 9); }
+  function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
+  function loadState() {
+    try { const s = localStorage.getItem(STORAGE_KEY); return s ? JSON.parse(s) : null; }
+    catch(e) { return null; }
+  }
+
+  // ───────── Name parsing / formatting ─────────
+  // Detects strings that look like degree lists: "MD", "MD, PhD", "PhD, FACP", "M.D.", etc.
+  function isLikelyDegrees(str) {
+    const s = (str || "").trim();
+    if (!s || s.length > 40) return false;
+    const parts = s.split(",").map(p => p.replace(/\./g, "").trim()).filter(Boolean);
+    if (parts.length === 0) return false;
+    return parts.every(p => {
+      if (p.length === 0 || p.length > 12) return false;
+      const letters = p.replace(/[^a-zA-Z]/g, "");
+      if (letters.length === 0) return false;
+      const upper = (p.match(/[A-Z]/g) || []).length;
+      // Mostly uppercase letters => likely a degree/credential
+      return upper / letters.length >= 0.6;
+    });
+  }
+
+  // Parse "Dr. Jane Doe, MD, MPH" → { name: "Jane Doe", qual: "MD, MPH" }
+  function parseName(rawName) {
+    let name = (rawName || "").trim();
+    let qual = "";
+    const commaIdx = name.indexOf(",");
+    if (commaIdx !== -1) {
+      const before = name.slice(0, commaIdx).trim();
+      const after  = name.slice(commaIdx + 1).trim();
+      if (isLikelyDegrees(after)) {
+        name = before;
+        qual = after;
+      }
+    }
+    name = name.replace(/^(Dr|Prof|Mr|Mrs|Ms|Mx)\.?\s+/i, "").trim();
+    return { name, qual };
+  }
+
+  // Format a name for the statement based on current settings.
+  function formatName(rawName) {
+    const { name, qual } = parseName(rawName);
+    if (!name) return "";
+
+    let parts = name.split(/\s+/).filter(Boolean);
+    let suffix = "";
+    if (parts.length > 1 && /^(Jr|Sr|II|III|IV|V)\.?$/i.test(parts[parts.length - 1])) {
+      suffix = parts.pop();
+    }
+
+    let out;
+    if (parts.length === 0) {
+      out = suffix;
+    } else if (parts.length === 1) {
+      out = parts[0];
+    } else {
+      const last = parts[parts.length - 1];
+      const firstMiddle = parts.slice(0, -1);
+      switch (state.nameFormat) {
+        case "firstInitial": {
+          const inits = firstMiddle.map(w => w[0].toUpperCase() + ".").join(" ");
+          out = `${inits} ${last}`;
+          break;
+        }
+        case "initialsOnly":
+          out = parts.map(w => w[0].toUpperCase()).join("");
+          break;
+        case "vancouver": {
+          const inits = firstMiddle.map(w => w[0].toUpperCase()).join("");
+          out = `${last} ${inits}`;
+          break;
+        }
+        case "lastOnly":
+          out = last;
+          break;
+        default:
+          out = parts.join(" ");
+      }
+    }
+    if (suffix && state.nameFormat !== "initialsOnly" && state.nameFormat !== "lastOnly") {
+      out += ` ${suffix}`;
+    }
+    if (state.showQual && qual) {
+      out += `, ${qual}`;
+    }
+    return out;
+  }
+
+  // ───────── Render: Contributors ─────────
+  function renderContributors() {
+    const list = document.getElementById("contribList");
+    list.innerHTML = "";
+    if (state.contributors.length === 0) {
+      list.innerHTML = '<div class="empty-state">No contributors yet — add one below to begin.</div>';
+      return;
+    }
+    state.contributors.forEach((c, i) => {
+      const card = document.createElement("div");
+      card.className = "contrib-card";
+      card.innerHTML = `
+        <span class="order">${i + 1}</span>
+        <div class="name-block">
+          <input type="text" value="${escapeAttr(c.name)}" data-field="name" data-id="${c.id}" placeholder="Author name" />
+          <input type="text" class="affil" value="${escapeAttr(c.affil || "")}" data-field="affil" data-id="${c.id}" placeholder="Affiliation (optional)" />
+        </div>
+        <div class="actions">
+          <button class="icon-btn" data-action="up"     data-id="${c.id}" title="Move up">↑</button>
+          <button class="icon-btn" data-action="down"   data-id="${c.id}" title="Move down">↓</button>
+          <button class="icon-btn" data-action="remove" data-id="${c.id}" title="Remove">×</button>
+        </div>
+      `;
+      list.appendChild(card);
+    });
+
+    list.querySelectorAll("input").forEach(inp => {
+      inp.addEventListener("input", (e) => {
+        const id = e.target.dataset.id;
+        const field = e.target.dataset.field;
+        const c = state.contributors.find(x => x.id === id);
+        if (c) { c[field] = e.target.value; saveState(); renderMatrix(); renderStatement(); }
+      });
+    });
+
+    list.querySelectorAll("button[data-action]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const id = e.currentTarget.dataset.id;
+        const action = e.currentTarget.dataset.action;
+        const idx = state.contributors.findIndex(c => c.id === id);
+        if (idx < 0) return;
+        if (action === "remove") {
+          state.contributors.splice(idx, 1);
+          delete state.assignments[id];
+        } else if (action === "up" && idx > 0) {
+          [state.contributors[idx - 1], state.contributors[idx]] = [state.contributors[idx], state.contributors[idx - 1]];
+        } else if (action === "down" && idx < state.contributors.length - 1) {
+          [state.contributors[idx + 1], state.contributors[idx]] = [state.contributors[idx], state.contributors[idx + 1]];
+        }
+        saveState(); renderAll();
+      });
+    });
+  }
+
+  // ───────── Render: Matrix ─────────
+  function renderMatrix() {
+    const head = document.getElementById("matrixHead");
+    const body = document.getElementById("matrixBody");
+    head.innerHTML = `<th>Author</th>` + ROLES.map((r, i) => `
+      <th class="tooltip" data-tip="${escapeAttr(r.def)}">
+        <span class="role-num">${String(i + 1).padStart(2, "0")}</span>
+        ${r.short.replace(" — ", "<br>— ")}
+      </th>
+    `).join("");
+
+    if (state.contributors.length === 0) {
+      body.innerHTML = `<tr><td colspan="${ROLES.length + 1}" style="padding:40px; text-align:center; color:var(--ink-faint); font-family:var(--serif); font-style:italic;">Add contributors above to populate the matrix.</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = state.contributors.map(c => {
+      const cells = ROLES.map(r => {
+        const lvl = (state.assignments[c.id] && state.assignments[c.id][r.key]) || 0;
+        return `<td class="role-cell" data-level="${lvl}" data-cid="${c.id}" data-role="${r.key}">
+                  <span class="marker"></span>
+                </td>`;
+      }).join("");
+      const parsed = parseName(c.name);
+      const displayName = parsed.name || "Unnamed";
+      const qualLine = parsed.qual ? ` <span style="font-family:var(--mono);font-size:10px;color:var(--maroon);font-weight:500;letter-spacing:0.04em;">${escapeHtml(parsed.qual)}</span>` : "";
+      return `<tr>
+        <td class="author-cell">
+          ${escapeHtml(displayName)}${qualLine}
+          ${c.affil ? `<span class="affil">${escapeHtml(c.affil)}</span>` : ""}
+        </td>
+        ${cells}
+      </tr>`;
+    }).join("");
+
+    body.querySelectorAll(".role-cell").forEach(cell => {
+      cell.addEventListener("click", () => cycleCell(cell, +1));
+      cell.addEventListener("contextmenu", (e) => { e.preventDefault(); setCell(cell, 0); });
+    });
+  }
+
+  function cycleCell(cell, dir) {
+    const cur = parseInt(cell.dataset.level, 10) || 0;
+    const next = (cur + dir + 4) % 4;
+    setCell(cell, next);
+  }
+  function setCell(cell, level) {
+    const cid = cell.dataset.cid, role = cell.dataset.role;
+    if (!state.assignments[cid]) state.assignments[cid] = {};
+    state.assignments[cid][role] = level;
+    cell.dataset.level = level;
+    saveState();
+    renderStatement();
+  }
+
+  // ───────── Render: Statement ─────────
+  function renderStatement() {
+    const out = document.getElementById("statementBody");
+    const fmt = state.format || "grouped";
+
+    const named = state.contributors.filter(c => (c.name || "").trim().length > 0);
+    const hasAnyAssignment = named.some(c => {
+      const a = state.assignments[c.id] || {};
+      return Object.values(a).some(v => v > 0);
+    });
+
+    if (named.length === 0 || !hasAnyAssignment) {
+      out.innerHTML = '<span class="empty">Add contributors and assign roles to generate a CRediT statement…</span>';
+      return;
+    }
+
+    if (fmt === "grouped") {
+      // "Author Name: role (level), role (level), …"
+      const parts = named.map(c => {
+        const a = state.assignments[c.id] || {};
+        const roles = ROLES
+          .filter(r => (a[r.key] || 0) > 0)
+          .map(r => {
+            const lvl = LEVELS[a[r.key]];
+            return `${r.short} <em>(${lvl})</em>`;
+          });
+        if (roles.length === 0) return null;
+        return `<span class="author">${escapeHtml(formatName(c.name))}:</span> ${roles.join("; ")}.`;
+      }).filter(Boolean);
+      out.innerHTML = parts.join("<br><br>");
+    }
+    else if (fmt === "byrole") {
+      // "Conceptualization: Author A (Lead), Author B (Supporting). Methodology: …"
+      const parts = ROLES.map(r => {
+        const contribs = named
+          .map(c => ({ c, lvl: (state.assignments[c.id] || {})[r.key] || 0 }))
+          .filter(x => x.lvl > 0)
+          .sort((a, b) => b.lvl - a.lvl)
+          .map(x => `${escapeHtml(formatName(x.c.name))} <em>(${LEVELS[x.lvl]})</em>`);
+        if (contribs.length === 0) return null;
+        return `<span class="author">${r.short}:</span> ${contribs.join(", ")}.`;
+      }).filter(Boolean);
+      out.innerHTML = parts.join(" ");
+    }
+    else if (fmt === "compact") {
+      // single paragraph
+      const parts = named.map(c => {
+        const a = state.assignments[c.id] || {};
+        const roles = ROLES.filter(r => (a[r.key] || 0) > 0).map(r => r.short);
+        if (roles.length === 0) return null;
+        return `<span class="author">${escapeHtml(formatName(c.name))}</span> contributed to ${listify(roles)}`;
+      }).filter(Boolean);
+      out.innerHTML = parts.join(". ") + ".";
+    }
+  }
+
+  function listify(arr) {
+    if (arr.length === 0) return "";
+    if (arr.length === 1) return arr[0];
+    if (arr.length === 2) return arr[0] + " and " + arr[1];
+    return arr.slice(0, -1).join(", ") + ", and " + arr[arr.length - 1];
+  }
+
+  // ───────── Render: Reference ─────────
+  function renderReference() {
+    const grid = document.getElementById("refGrid");
+    grid.innerHTML = ROLES.map((r, i) => `
+      <div class="ref-card">
+        <div class="ref-num">${String(i + 1).padStart(2, "0")} · CRediT</div>
+        <h4>${r.short}</h4>
+        <p>${r.def}</p>
+      </div>
+    `).join("");
+  }
+
+  function renderAll() {
+    renderContributors();
+    renderMatrix();
+    renderStatement();
+  }
+
+  // ───────── Add contributor ─────────
+  document.getElementById("addBtn").addEventListener("click", addContrib);
+  document.getElementById("newName").addEventListener("keydown", (e) => { if (e.key === "Enter") addContrib(); });
+  document.getElementById("newAffil").addEventListener("keydown", (e) => { if (e.key === "Enter") addContrib(); });
+
+  function addContrib() {
+    const nameEl = document.getElementById("newName");
+    const affilEl = document.getElementById("newAffil");
+    const name = nameEl.value.trim();
+    if (!name) { toast("Please enter a name."); nameEl.focus(); return; }
+    state.contributors.push({ id: id(), name, affil: affilEl.value.trim() });
+    nameEl.value = ""; affilEl.value = "";
+    saveState(); renderAll();
+    nameEl.focus();
+  }
+
+  // ───────── Mode toggle (single ↔ bulk) ─────────
+  document.querySelectorAll(".add-mode-toggle button[data-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".add-mode-toggle button[data-mode]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const mode = btn.dataset.mode;
+      document.getElementById("singleMode").style.display = mode === "single" ? "" : "none";
+      document.getElementById("bulkMode").style.display   = mode === "bulk"   ? "" : "none";
+      if (mode === "bulk") document.getElementById("bulkInput").focus();
+      else document.getElementById("newName").focus();
+    });
+  });
+
+  // ───────── Bulk paste parser ─────────
+  function parseBulkAuthors(text) {
+    if (!text || !text.trim()) return [];
+    let raw = text.trim();
+
+    // Split: prefer newlines if present, then semicolons, then commas.
+    // For commas, avoid splitting on commas inside parentheses (e.g., affiliations).
+    let entries;
+    if (/\r?\n/.test(raw)) {
+      entries = raw.split(/\r?\n/);
+    } else if (raw.includes(";")) {
+      entries = raw.split(/;+/);
+    } else {
+      // split on commas not inside parens
+      entries = [];
+      let buf = "", depth = 0;
+      for (const ch of raw) {
+        if (ch === "(") depth++;
+        else if (ch === ")") depth = Math.max(0, depth - 1);
+        if (ch === "," && depth === 0) { entries.push(buf); buf = ""; }
+        else buf += ch;
+      }
+      if (buf) entries.push(buf);
+    }
+
+    return entries.map(e => {
+      e = e.trim()
+        .replace(/^(?:and|&)\s+/i, "")   // strip leading "and " / "& "
+        .replace(/\s+/g, " ")
+        .replace(/^\d+\s*[.)]\s*/, "")    // strip "1. " / "1) " numbering
+        .replace(/\*+$/, "")              // strip trailing asterisks (footnote markers)
+        .trim();
+      if (!e) return null;
+
+      let name = e, affil = "";
+
+      // "Name | Affiliation"
+      if (e.includes("|")) {
+        const parts = e.split("|");
+        name = parts[0].trim();
+        affil = parts.slice(1).join("|").trim();
+      }
+      // "Name\tAffiliation"
+      else if (e.includes("\t")) {
+        const parts = e.split("\t");
+        name = parts[0].trim();
+        affil = parts.slice(1).join(" ").trim();
+      }
+      // "Name (Affiliation)" — only if parens are at the end and look like an affiliation, not initials
+      else {
+        const m = e.match(/^(.+?)\s*\(([^)]{4,})\)\s*$/);
+        if (m && !/^[A-Z]\.?$/.test(m[2])) {
+          name = m[1].trim();
+          affil = m[2].trim();
+        }
+      }
+
+      return name ? { name, affil } : null;
+    }).filter(Boolean);
+  }
+
+  // live preview as user types/pastes
+  const bulkInput = document.getElementById("bulkInput");
+  const bulkPreview = document.getElementById("bulkPreview");
+  bulkInput.addEventListener("input", updateBulkPreview);
+  function updateBulkPreview() {
+    const parsed = parseBulkAuthors(bulkInput.value);
+    bulkPreview.textContent = `Detected: ${parsed.length} author${parsed.length === 1 ? "" : "s"}`;
+    bulkPreview.classList.toggle("has-authors", parsed.length > 0);
+  }
+
+  document.getElementById("bulkAddBtn").addEventListener("click", () => {
+    const parsed = parseBulkAuthors(bulkInput.value);
+    if (parsed.length === 0) { toast("No author names detected."); bulkInput.focus(); return; }
+    const replace = document.getElementById("bulkReplace").checked;
+    if (replace) {
+      state.contributors = [];
+      state.assignments = {};
+    }
+    parsed.forEach(p => {
+      state.contributors.push({ id: id(), name: p.name, affil: p.affil || "" });
+    });
+    bulkInput.value = "";
+    updateBulkPreview();
+    saveState(); renderAll();
+    toast(`Added ${parsed.length} author${parsed.length === 1 ? "" : "s"}.`);
+  });
+
+  // ───────── Format toggle ─────────
+  document.querySelectorAll("#formatToggle button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#formatToggle button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.format = btn.dataset.format;
+      saveState();
+      renderStatement();
+    });
+  });
+  // sync toggle from state on load
+  const fmtBtn = document.querySelector(`#formatToggle button[data-format="${state.format}"]`);
+  if (fmtBtn) {
+    document.querySelectorAll("#formatToggle button").forEach(b => b.classList.remove("active"));
+    fmtBtn.classList.add("active");
+  }
+
+  // ───────── Name display controls ─────────
+  const nameFormatSel = document.getElementById("nameFormat");
+  const showQualCb    = document.getElementById("showQual");
+  nameFormatSel.value   = state.nameFormat;
+  showQualCb.checked    = !!state.showQual;
+  nameFormatSel.addEventListener("change", () => {
+    state.nameFormat = nameFormatSel.value;
+    saveState(); renderStatement();
+  });
+  showQualCb.addEventListener("change", () => {
+    state.showQual = showQualCb.checked;
+    saveState(); renderStatement();
+  });
+
+  // ───────── Export ─────────
+  function getStatementText() {
+    // strip HTML from rendered statement
+    const html = document.getElementById("statementBody").innerHTML;
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html.replace(/<br\s*\/?>/g, "\n").replace(/<\/p>/g, "\n\n");
+    return tmp.textContent.trim();
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    const text = getStatementText();
+    if (!text || text.startsWith("Add contributors")) return toast("Nothing to copy yet.");
+    try {
+      await navigator.clipboard.writeText(text);
+      toast("Copied to clipboard.");
+    } catch {
+      // fallback
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+      toast("Copied.");
+    }
+  });
+
+  document.getElementById("downloadTxt").addEventListener("click", () => {
+    const text = getStatementText();
+    if (!text || text.startsWith("Add contributors")) return toast("Nothing to export yet.");
+    download("credit-statement.txt", text, "text/plain");
+  });
+
+  document.getElementById("downloadMd").addEventListener("click", () => {
+    const md = buildMarkdownTable();
+    download("credit-matrix.md", md, "text/markdown");
+  });
+
+  document.getElementById("downloadCsv").addEventListener("click", () => {
+    const csv = buildCsv();
+    download("credit-matrix.csv", csv, "text/csv");
+  });
+
+  function buildMarkdownTable() {
+    const named = state.contributors.filter(c => (c.name || "").trim().length > 0);
+    if (named.length === 0) return "_No contributors._";
+    const header = "| Author | " + ROLES.map(r => r.short).join(" | ") + " |";
+    const sep    = "|" + "---|".repeat(ROLES.length + 1);
+    const rows = named.map(c => {
+      const a = state.assignments[c.id] || {};
+      const cells = ROLES.map(r => {
+        const lvl = a[r.key] || 0;
+        return lvl === 0 ? "" : LEVELS[lvl];
+      });
+      return `| ${formatName(c.name)} | ` + cells.join(" | ") + " |";
+    });
+    return ["# CRediT Contribution Matrix", "", header, sep, ...rows, "", "---", "", "## Statement", "", getStatementText()].join("\n");
+  }
+
+  function buildCsv() {
+    const named = state.contributors.filter(c => (c.name || "").trim().length > 0);
+    if (named.length === 0) return "";
+    const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+    const header = ["Order", "Author", "Qualifications", "Affiliation", ...ROLES.map(r => r.short)].map(esc).join(",");
+    const rows = named.map((c, i) => {
+      const a = state.assignments[c.id] || {};
+      const parsed = parseName(c.name);
+      const cells = ROLES.map(r => {
+        const lvl = a[r.key] || 0;
+        return lvl === 0 ? "" : LEVELS[lvl];
+      });
+      return [i + 1, parsed.name, parsed.qual, c.affil || "", ...cells].map(esc).join(",");
+    });
+    return [header, ...rows].join("\n");
+  }
+
+  function download(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    toast(`Downloaded ${filename}`);
+  }
+
+  // ───────── Reset ─────────
+  document.getElementById("resetAll").addEventListener("click", () => {
+    if (!confirm("Reset everything? This will clear all contributors and role assignments.")) return;
+    state = { contributors: [], assignments: {}, format: state.format || "grouped",
+              nameFormat: state.nameFormat || "full", showQual: !!state.showQual };
+    saveState(); renderAll();
+    toast("Cleared.");
+  });
+
+  // ───────── Helpers ─────────
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+  }
+  function escapeAttr(s) { return escapeHtml(s); }
+
+  let toastTimer;
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  // ───────── Init ─────────
+  renderReference();
+  renderAll();
+</script>
+</body>
+</html>
